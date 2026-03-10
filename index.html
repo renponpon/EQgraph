@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Poker Study - Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Inter:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <header>
+            <h1>Poker Study <span class="badge">PRO</span></h1>
+        </header>
+
+        <main>
+            <!-- フォルダアップロードエリア -->
+            <div id="upload-zone" class="upload-zone">
+                <div class="upload-content">
+
+                    <div class="category-selectors">
+                        <div class="selector-group">
+                            <label>Pot Size</label>
+                            <select id="select-pot">
+                                <option value="SRP">SRP</option>
+                                <option value="3BP">3BP</option>
+                                <option value="4BP">4BP</option>
+                            </select>
+                        </div>
+                        <div class="selector-group">
+                            <label>Position</label>
+                            <div class="position-dual-select">
+                                <select id="select-oop">
+                                    <option value="SB">SB</option>
+                                    <option value="BB">BB</option>
+                                    <option value="UTG">UTG</option>
+                                    <option value="HJ">HJ</option>
+                                    <option value="CO">CO</option>
+                                    <option value="BU">BU</option>
+                                </select>
+                                <span class="vs-label">vs</span>
+                                <select id="select-ip">
+                                    <option value="BB">BB</option>
+                                    <option value="SB">SB</option>
+                                    <option value="UTG">UTG</option>
+                                    <option value="HJ">HJ</option>
+                                    <option value="CO">CO</option>
+                                    <option value="BU">BU</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="selector-group">
+                            <label>Street</label>
+                            <select id="select-street">
+                                <option value="Flop">Flop</option>
+                                <option value="Turn">Turn</option>
+                                <option value="River">River</option>
+                            </select>
+                        </div>
+                        <div class="selector-group">
+                            <input type="text" id="input-action" placeholder="例: SB Check" style="width: 100px;">
+                        </div>
+                        <div class="selector-group">
+                            <label>GTO Wizard URL (任意)</label>
+                            <input type="text" id="input-gto-url" placeholder="ボード画面のURLを貼り付け" style="width: 250px;">
+                        </div>
+                        <div class="selector-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary"
+                                onclick="document.getElementById('folder-input').click()">インポート</button>
+                        </div>
+                    </div>
+                    <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+                </div>
+            </div>
+
+            <!-- ライブラリ領域 -->
+            <div id="library-section" class="library-section">
+                <div class="section-header">
+                    <h2>Library / 目次</h2>
+                    <div class="header-actions">
+                        <button id="btn-export" class="btn-text">データ書き出し</button>
+                        <button id="btn-import-json" class="btn-text">データ読み込み</button>
+                        <input type="file" id="input-json" accept=".json" class="hidden">
+                    </div>
+                </div>
+                <div id="library-grid" class="library-grid">
+                    <!-- Javascriptで動的に生成 -->
+                    <p class="empty-msg">まだインポートされたデータはありません</p>
+                </div>
+                <div class="library-footer">
+                    <button id="btn-clear-all" class="btn-text danger">全データ削除</button>
+                </div>
+            </div>
+
+            <!-- カードエリア (初期は非表示) -->
+            <div id="study-area" class="study-area hidden">
+                <div class="filter-bar">
+                    <div class="filter-info">
+                        <span id="active-category">All Categories</span>
+                        <span id="streak-count" class="study-stats">Cards: 0</span>
+                    </div>
+                    <button id="btn-reset-import" class="btn-text">追加インポート</button>
+                    <select id="filter-select" class="filter-select">
+                        <option value="all">すべてのカテゴリを表示</option>
+                    </select>
+                    <button id="btn-gto-wizard" class="btn-gto-header" title="GTO Wizardで確認">
+                        GTO Wizard
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-left: 4px;">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="card-scene">
+                    <div id="flashcard" class="card">
+                        <div class="card-face card-front">
+                            <div class="image-grid">
+                                <div class="image-box box-range">
+                                    <img id="img-range" src="" alt="Range">
+                                </div>
+                                <div class="image-box box-board">
+                                    <img id="img-board" src="" alt="Board">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="image-grid">
+                                <div class="image-box box-eq">
+                                    <img id="img-eq" src="" alt="EQ Graph">
+                                </div>
+                                <div class="image-box box-action">
+                                    <img id="img-action" src="" alt="Action">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-incorrect" class="btn btn-danger">
+                        <span class="icon">✕</span> 不正解
+                    </button>
+                    <button id="btn-correct" class="btn btn-success">
+                        <span class="icon">✓</span> 正解
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
